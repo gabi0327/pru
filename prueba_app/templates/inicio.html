@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Personas</title>
+    {% load static %}
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4CAF50;
+        }
+        form { 
+            margin-bottom: 20px; 
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        input { 
+            margin: 5px 0; 
+            padding: 8px; 
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button { 
+            padding: 8px 15px; 
+            background: #4CAF50; 
+            color: white; 
+            border: none; 
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        ul { 
+            list-style-type: none; 
+            padding: 0; 
+        }
+        li { 
+            padding: 10px; 
+            background: #f9f9f9; 
+            margin: 8px 0; 
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+        h1 {
+            margin: 0;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+        .fallback-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 30px;
+            border: 3px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Imagen con carga estática de Django -->
+            <img src="{% static 'img/dani.jpg' %}" alt="Foto de perfil" class="profile-img" 
+                 onerror="this.style.display='none'; document.getElementById('fallback-img').style.display='flex';">
+            <div class="fallback-img" id="fallback-img">🔒</div>
+            <h1>📝 Registro de Personas</h1>
+        </div>
+      
+        <!-- Formulario para agregar datos -->
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            <div>
+                <label for="carnet">Carnet de Identidad:</label>
+                <input type="text" id="carnet" name="carnet" required>
+            </div>
+            <button type="submit">💾 Guardar</button>
+        </form>
+
+        <!-- Lista de personas registradas -->
+        <h2>👥 Personas registradas:</h2>
+        {% if personas %}
+            <ul>
+                {% for persona in personas %}
+                <li>{{ persona.nombre }} - <strong>{{ persona.carnet }}</strong></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay personas registradas aún. ¡Sé el primero!</p>
+        {% endif %}
+    </div>
+
+    <script>
+        // Si la imagen no se carga, mostrar el fallback
+        document.addEventListener("DOMContentLoaded", function() {
+            const img = document.querySelector('.profile-img');
+            const fallback = document.getElementById('fallback-img');
+            
+            // Verificar si la imagen se cargó correctamente
+            if (img && img.naturalWidth === 0) {
+                img.style.display = 'none';
+                fallback.style.display = 'flex';
+            }
+        });
+    </script>
+</body>
+</html>

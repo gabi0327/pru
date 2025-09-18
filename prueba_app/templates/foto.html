@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subir Foto</title>
+    <style>
+        .foto-item {
+            margin: 20px;
+            display: inline-block;
+            text-align: center;
+        }
+        .foto-img {
+            max-width: 300px;
+            max-height: 300px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Subir Foto</h1>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="foto" accept="image/*" required>
+        <button type="submit">Subir Foto</button>
+    </form>
+
+    <h2>Fotos Subidas:</h2>
+    <div>
+        {% for foto in fotos %}
+            <div class="foto-item">
+                <!-- Mostrar imagen directamente desde base64 -->
+                <img src="{{ foto.data }}" class="foto-img" alt="{{ foto.name }}">
+                <p>{{ foto.name }}</p>
+            </div>
+        {% empty %}
+            <p>No hay fotos subidas aún.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'admin' %}">Volver al Admin</a>
+</body>
+</html>

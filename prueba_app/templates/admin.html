@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+        {% if fondo_pantalla and nombre_fondo %}
+<style>
+    /* Estilos base */
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 20px;
+        position: relative;
+    }
+    
+    /* Si hay un fondo aplicado */
+
+    body {
+        background-image: url('{{ fondo_pantalla }}');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.85);
+        z-index: -1;
+    }
+  
+</style>
+  {% endif %}
+</head>
+<body>
+    <div class="header">
+        <h1>Panel de Administración</h1>
+        <p>Galería de imágenes subidas por los usuarios</p>
+    </div>
+     <li><a href="{% url 'inicio' %}">Ir a Inicio</a></li>
+            <li><a href="{% url 'foto' %}">Ir a Foto</a></li>
+
+    <div class="stats">
+        <h2>Estadísticas</h2>
+        <p>Total de personas registradas: {{ personas|length }}</p>
+        <p>Total de fotos subidas: {{ fotos|length }}</p>
+    </div>
+    
+    <h2>Galería de Fotos</h2>
+    <div class="gallery">
+        {% for foto in fotos %}
+        <div class="photo-card">
+            <img src="{{ foto.data }}" alt="{{ foto.name }}" class="photo-img">
+            <div class="photo-info">
+                <div class="photo-name">{{ foto.name }}</div>
+                <small>Tamaño: {{ foto.data|length }} bytes</small>
+            </div>
+        </div>
+        {% empty %}
+        <p>No hay fotos subidas aún.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
+           
